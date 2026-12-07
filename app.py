@@ -1,3 +1,4 @@
+
 #const AMAZON_GIFT_CODE = "FQA7-7GYDPR-39C5";
 
 
@@ -1661,13 +1662,22 @@ const AudioSys = {
 
     const retroNotes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
     const gentleNotes = [392, 440, 493.88, 587.33, 523.25, 493.88, 440, 392];
+    const errorNotes = [220.00, 261.63, 311.13, 261.63, 207.65, 246.94, 293.66, 246.94];
 
-    const intervalMs = mode === "gentle" ? 520 : 380;
+    const intervalMs = mode === "gentle" ? 520 : mode === "error" ? 240 : 380;
     this.bgmTimer = setInterval(() => {
       if (this.muted || this.volume <= 0 || !this.ctx || this.ctx.state !== "running") return;
-      const arr = mode === "gentle" ? gentleNotes : retroNotes;
-      const f = arr[this.bgmStep % arr.length];
-      this.tone(f, mode === "gentle" ? 0.38 : 0.16, "triangle", 0, 0.22);
+      if (mode === "error") {
+        const f = errorNotes[this.bgmStep % errorNotes.length];
+        this.tone(f, 0.11, "square", 0, 0.11);
+        if (this.bgmStep % 4 === 0) {
+          this.tone(110, 0.16, "sawtooth", 0, 0.09);
+        }
+      } else {
+        const arr = mode === "gentle" ? gentleNotes : retroNotes;
+        const f = arr[this.bgmStep % arr.length];
+        this.tone(f, mode === "gentle" ? 0.38 : 0.16, "triangle", 0, 0.22);
+      }
       this.bgmStep++;
     }, intervalMs);
   },
@@ -2656,6 +2666,7 @@ function drawStage4Question() {
 // STAGE 5: SYSTEM ERROR (BSOD)
 // ==========================================
 function renderStage5SystemError() {
+  AudioSys.startBgm("error");
   document.getElementById("bsod-overlay").classList.add("active");
   drawBsodMain("");
 }
@@ -2679,10 +2690,12 @@ function drawBsodMain(extraMsg) {
 
   document.getElementById("bsod-reboot").onclick = () => {
     AudioSys.playClick();
+    AudioSys.stopBgm();
     box.style.opacity = "0";
     regStageTimer(setTimeout(() => {
       box.style.opacity = "1";
       AudioSys.playError();
+      AudioSys.startBgm("error");
       drawBsodMain("再起動しました。何も変わりませんでした。");
     }, 550));
   };
@@ -2729,6 +2742,7 @@ function drawBsodMain(extraMsg) {
 
 function exitBsod() {
   AudioSys.playClick();
+  AudioSys.startBgm("retro");
   document.getElementById("bsod-overlay").classList.remove("active");
   goToStage(6);
 }
@@ -3915,7 +3929,7 @@ function openImportantTxt() {
 
 お姉ちゃん、誕生日おめでとう！
 
-今まで一緒に旅行に行ったり、最近だとバイオハザードのイベントに行ったり、いろんな楽しい時間を過ごせて嬉しいです。いつもありがとう！
+今まで一緒に旅行に行ったり、最近だとバイオハザードのイベントに行ったり、いろんな楽しい時間を過ごせて嬉しいです。いつも連れてってくれてありがとう！
 
 これからも健康に気をつけて、お仕事頑張ってね。
 また一緒にいろんなところに遊びに行きましょー！
@@ -4005,7 +4019,6 @@ function openGiftTxt() {
 
       <div style="font-weight:bold; font-size:13px; margin-bottom:4px;">
         ▼ Amazonギフトカード登録サイト（番号入力ページ）
-      
         <a class="win-btn primary" href="${escapeHtml(AMAZON_REDEEM_URL)}" target="_blank" rel="noopener noreferrer" onclick="AudioSys.playOk()">
           🌐 Amazonでギフトカードを登録する
         </a>
