@@ -2048,7 +2048,7 @@ function attemptLogin() {
     document.getElementById("login-submit-btn").disabled = true;
     msgEl.style.color = "#007700";
     msgEl.style.fontWeight = "bold";
-    msgEl.innerHTML = "ログインに成功しました。<br>ようこそ、ユーザー様。";
+    msgEl.innerHTML = "ログインに成功しました。<br>ようこそ、お姉様。";
 
     regSeqTimer(setTimeout(() => {
       document.getElementById("login-screen").style.display = "none";
@@ -2403,7 +2403,7 @@ const s3Questions = [
     placeholder: "例：20010412",
     validate: (v) => toHalfWidth(v) === "19991208",
     errMsg: "生年月日が一致しません。私の姉の誕生日は「19991208」のはずだわ。",
-    reply: (v) => "妹と2日違いじゃないか！？おめでとう。"
+    reply: (v) => "妹と2日違いじゃないか！？おめでとう🍰"
   },
   {
     key: "age",
@@ -3653,10 +3653,10 @@ function openSystemInfo() {
       SISTER SYSTEM INFORMATION
     </div>
     <table style="width:100%; font-size:13px; border-collapse:collapse;">
-      <tr><td style="padding:4px 0; font-weight:bold;">開発者：</td><td>妹 慧欣</td></tr>
-      <tr><td style="padding:4px 0; font-weight:bold;">管理者：</td><td>妹 慧欣</td></tr>
-      <tr><td style="padding:4px 0; font-weight:bold;">最高権限：</td><td>妹</td></tr>
-      <tr><td style="padding:4px 0; font-weight:bold;">ユーザー権限：</td><td>姉 慧娟</td></tr>
+      <tr><td style="padding:4px 0; font-weight:bold;">開発者：</td><td>妹：慧欣</td></tr>
+      <tr><td style="padding:4px 0; font-weight:bold;">管理者：</td><td>妹：慧欣</td></tr>
+      <tr><td style="padding:4px 0; font-weight:bold;">最高権限：</td><td>妹：慧欣</td></tr>
+      <tr><td style="padding:4px 0; font-weight:bold;">ユーザー権限：</td><td>姉：慧娟</td></tr>
       <tr><td style="padding:4px 0; font-weight:bold;">変更可能な設定：</td><td>なし</td></tr>
     </table>
     <div style="text-align:right; margin-top:12px;">
@@ -3889,6 +3889,28 @@ function openKurorekishi() {
 時間があって、聞いてあげてもいいよって気が向いたら、
 また話を聞いてあげてください。
 
+そして彼女は最近、好きな食べ物を自覚しました。
+
+
+アメリカンドックです。
+
+以前はカルパスが好物でしたが、
+今はアメリカンドックが大好きです。
+
+どれくらい好きだったかというと、１ヶ月分のお小遣い(2000円)を
+すべてカルパスに費やしたことがあります。
+
+高校のクラスで「カルパスパーティーだ！」と言って、
+１人でその大量のカルパスを爆食いしていました。
+
+当時15歳。
+
+多くのクラスメイトは苦笑していたそうです。
+
+担任には逆に気に入られました。
+
+ദ്ദി ｡＞⥿＜｡ )✧
+
 ※このファイルの閲覧履歴は記録されません。
 ※妹本人には秘密です。`;
 
@@ -3924,7 +3946,7 @@ function openImportantTxt() {
 「今はこのお祝い方法しか思いつかなかったそうです。」
 
 「1999年12月8日生まれ。
-本日で27歳になりました。」
+今年で27歳になりました。」
 
 
 お姉ちゃん、誕生日おめでとう！
