@@ -1259,8 +1259,8 @@ GAME_HTML = r"""<!DOCTYPE html>
 <div id="notice-screen">
   <div class="notice-lines">
     <div class="notice-line" id="nl-1">これは妹が勝手に作ったゲームです</div>
-    <div class="notice-line" id="nl-2">実在の団体とは関係のないフィクションです</div>
-    <div class="notice-line" id="nl-3">まあ、遊んでくれたら妹が喜びます。(約10分)</div>
+    <div class="notice-line" id="nl-2">故障かな？みたいな音が鳴りますが演出なんで大丈夫です</div>
+    <div class="notice-line" id="nl-3">まあ、遊んでくれたら妹が喜びます(約10分)</div>
   </div>
 </div>
 
