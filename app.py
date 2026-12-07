@@ -1888,7 +1888,7 @@ function runNoticeSequence() {
   regSeqTimer(setTimeout(() => {
     ns.style.display = "none";
     showPowerScreen();
-  }, 7000));
+  }, 7400));
 }
 
 function showPowerScreen() {
