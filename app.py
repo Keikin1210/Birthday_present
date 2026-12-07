@@ -1513,7 +1513,7 @@ GAME_HTML = r"""<!DOCTYPE html>
 
 <!-- FINAL SHUTDOWN SCREEN -->
 <div id="end-screen">
-  <div style="font-size:18px; margin-bottom:16px;" id="end-sub">正常に終了しました。<br>また作ったら遊んでください。</div>
+  <div style="font-size:18px; margin-bottom:16px;" id="end-sub">正常に終了しました。<br>お誕生日おめでとうございます。</div>
   <div style="font-size:26px; font-weight:bold; color:#ffffff; letter-spacing:1px; margin-bottom:8px;">THANK YOU FOR PLAYING!</div>
   <div style="font-size:18px; color:#00ffff; margin-bottom:28px;">SISTER AUTHENTICATION SYSTEM 98</div>
   <button class="win-btn" onclick="restartAllGame()">もう一度最初から遊ぶ</button>
