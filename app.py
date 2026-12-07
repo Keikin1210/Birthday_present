@@ -1883,12 +1883,12 @@ function runNoticeSequence() {
   regSeqTimer(setTimeout(() => l2.classList.add("visible"), 1500));
   regSeqTimer(setTimeout(() => l3.classList.add("visible"), 2600));
 
-  regSeqTimer(setTimeout(() => ns.classList.add("fade-out"), 6200));
+  regSeqTimer(setTimeout(() => ns.classList.add("fade-out"), 6300));
 
   regSeqTimer(setTimeout(() => {
     ns.style.display = "none";
     showPowerScreen();
-  }, 7400));
+  }, 7800));
 }
 
 function showPowerScreen() {
