@@ -2075,7 +2075,7 @@ document.getElementById("login-hint-btn").onclick = () => {
   box.style.display = "block";
   box.innerHTML = `
     <div style="background:#ffffe1; border:1px solid #808080; padding:6px 8px; font-size:12px; line-height:1.5;">
-      <b>ヒント1（ID）：</b><br>我が家のお猿さんの名前フルネーム（ひらがな）<br>
+      <b>ヒント1（ID）：</b><br>我が家のチビ介の名前フルネーム（ひらがな）<br>
       <b>ヒント2（PASSWORD）：</b><br>奴の誕生日（2019〇〇〇〇）
     </div>
   `;
